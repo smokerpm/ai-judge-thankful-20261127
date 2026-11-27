@@ -19,8 +19,10 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     data = TEXT.encode("utf-8")
+    if not 1 <= len(TEXT) <= 1000:
+        raise SystemExit("entry text must be 1 to 1000 characters")
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "wb") as f:
         f.write(data)
 
